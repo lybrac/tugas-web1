@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achmad Abidy - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff0000">
+
+</head>
+<body>
+    <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(() => console.log("Service Worker terdaftar"))
+      .catch(err => console.log("SW gagal:", err));
+  }
+</script>
+<script>
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    const installBtn = document.createElement("button");
+    installBtn.innerText = "Install App";
+    installBtn.style.position = "fixed";
+    installBtn.style.bottom = "20px";
+    installBtn.style.right = "20px";
+    installBtn.style.padding = "10px 20px";
+    installBtn.style.background = "#ff0000";
+    installBtn.style.color = "#fff";
+    installBtn.style.border = "none";
+    installBtn.style.borderRadius = "5px";
+    installBtn.style.cursor = "pointer";
+    document.body.appendChild(installBtn);
+
+    installBtn.addEventListener("click", () => {
+      installBtn.style.display = "none";
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(choice => {
+        console.log("User choice:", choice);
+        deferredPrompt = null;
+      });
+    });
+  });
+</script>
+
+    <header>
+        <div class="title">
+            <h3>Achmad Abidy R</h3>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+    
+    <section class="home">
+        <div class="home-img">
+            <img src="blue.jpg" alt="Achmad Abidy">
+        </div>
+        <div class="home-content">
+            <h1>Contact <span>Me</span> </h1>
+            <h3 class="typing-text">Achmad <span>Abidy</span></h3>
+            <p>contact</p>
+
+            <!-- Sosial Media -->
+            <div class="social-icons">
+                <a href="https://www.instagram.com/keandra_alfi/" target="_blank" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                    <span>keandra_alfi</span>
+                </a>
+                <a href="https://github.com/lybrac">
+                    <i class="fa-brands fa-github"></i>
+                    <span>lybrac</span>
+                </a>
+                <a href="https://api.whatsapp.com/send/?phone=6281930408073&text&type=phone_number&app_absent=0">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>081960408073</span>
+                </a>
+            </div>
+
+            <div class="messagebut">
+                <button class="tutu" id="toggleForm">Klik disini jika ingin meninggalkan pesan</button>
+            </div>
+
+            <form id="formMessage" action="mailto:kean.keandra.779@gmail.com" method="post" enctype="text/plain" style="display:none;">
+                <ul class="fufu">
+                    <li>
+                        <input type="text" name="nama" id="nem" placeholder="Masukkan nama anda" required>
+                    </li>
+                    <li>
+                        <input type="email" name="email" id="email" placeholder="Masukkan email yang valid" required>
+                    </li>
+                    <li>
+                        <input type="text" name="text" id="text" placeholder="pesan anda" required>
+                    </li>
+                    <li>
+                        <select id="kategori" name="kategori">
+                            <option value="saran">Saran</option>
+                            <option value="keluhan">Keluhan</option>
+                            <option value="pertanyaan">Pertanyaan</option>
+                        </select>
+                    </li>
+                    <li>
+                        <p>Ingin menerima balasan?</p>
+                    </li>
+                    <li>
+                        <input type="radio" id="ya" name="balasan" value="ya">
+                        <label for="ya">Ya</label>
+                        <input type="radio" id="tidak" name="balasan" value="tidak">
+                        <label for="tidak">Tidak</label>
+                    </li>
+                    <li>
+                        <button type="submit">Submit</button>
+                    </li>
+                </ul>
+            </form>
+        </div>
+    </section>
+
+    <script>
+    document.getElementById("toggleForm").addEventListener("click", function() {
+        const form = document.getElementById("formMessage");
+        
+        if (form.style.display === "none" || form.style.display === "") {
+            form.style.display = "block"; 
+        } else {
+            form.style.display = "none";  
+        }
+    });
+    </script>
+    <script>
+        document.getElementById("formMessage").addEventListener("submit", function(e) {
+    e.preventDefault(); // cegah reload default
+
+    alert("Form berhasil dikirim!");
+
+    // reset form setelah submit
+    this.reset();
+    </script>
+
+    
+    <div class="time">
+    <p id="waktu"></p>
+
+<script>
+  function tampilkanWaktu() {
+    const sekarang = new Date ();
+    
+    // format tanggal (contoh: Kamis, 18 September 2025)
+    const tanggal = sekarang.toLocaleDateString("id-ID", {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+
+    // format waktu (contoh: 14.35.07)
+    const jam = sekarang.toLocaleTimeString("id-ID");
+
+    // tampilkan dengan enter / baris baru
+    document.getElementById("waktu").innerHTML = tanggal + "<br>" + jam;
+  }
+
+  tampilkanWaktu();
+  setInterval(tampilkanWaktu, 1000); // update setiap detik
+</script>
+
+        </div>
+</body>
+</html>
